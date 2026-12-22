@@ -42,6 +42,8 @@ a.wa{display:block;text-align:center;background:#1faa55;color:#fff;text-decorati
 .order.skip{border-left-color:#d9b23c;opacity:.75}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--teal)}
 .tag.cod{background:#fdf0d3;color:#7a5200}
+button.del{float:right;background:#fff;border:1.5px solid #f0c4c4;color:#b3261e;padding:8px 14px;border-radius:9px;font-weight:800;cursor:pointer;font-size:14px;min-height:40px}
+button.del:hover{background:#fdf0f0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
 .step b.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
@@ -206,13 +208,17 @@ function parse(text){
 }
 function run(){
   ORDERS=parse(document.getElementById('chats').value);
+  render();
+}
+function delOrder(i){ORDERS.splice(i,1);render();}
+function render(){
   const ok=ORDERS.filter(o=>o.valid);
   document.getElementById('result').textContent=
     ok.length+'টা অর্ডার তৈরি, '+(ORDERS.length-ok.length)+'টা অসম্পূর্ণ বাদ। কুরিয়ার আর ডেলিভারি চার্জ অটো বসেছে।';
-  document.getElementById('list').innerHTML=ORDERS.map(o=>o.valid?
-    `<div class="order"><b>${esc(o.name)}</b> <span class="tag">${esc(o.courier)}</span> <span class="tag cod">বাকি ${taka(o.due)}</span>
+  document.getElementById('list').innerHTML=ORDERS.map((o,i)=>o.valid?
+    `<div class="order"><button class="del" onclick="delOrder(${i})">মুছে ফেলুন</button><b>${esc(o.name)}</b> <span class="tag">${esc(o.courier)}</span> <span class="tag cod">বাকি ${taka(o.due)}</span>
      <div class="mut">${esc(o.phone)} · ${esc(o.product)} × ${o.qty} · মোট ${taka(o.total)} (ডেলিভারি ${taka(o.delivery)}) · অগ্রিম ${taka(o.advance)}<br>${esc(o.address)}</div></div>`:
-    `<div class="order skip"><b>অসম্পূর্ণ চ্যাট — বাদ</b><div class="mut">ফোন নম্বর নেই, তাই অর্ডার হয়নি: “${esc(o.raw.slice(0,60))}…”</div></div>`).join('');
+    `<div class="order skip"><button class="del" onclick="delOrder(${i})">মুছে ফেলুন</button><b>অসম্পূর্ণ চ্যাট — বাদ</b><div class="mut">ফোন নম্বর নেই, তাই অর্ডার হয়নি: “${esc(o.raw.slice(0,60))}…”</div></div>`).join('');
   document.getElementById('csvBtn').classList.toggle('hidden',!ok.length);
   document.getElementById('slipBtn').classList.toggle('hidden',!ok.length);
 }
@@ -241,7 +247,7 @@ const EN={"ডেমো":"Demo","সারাদিনের Facebook / WhatsApp
 "প্রতিটা দোকানের আলাদা অ্যাকাউন্ট — আপনার অর্ডার শুধু আপনিই দেখবেন। প্যাকেজ আর সেটআপ জানতে WhatsApp-এ মেসেজ করুন।":"Every shop has its own account — only you see your orders. Message on WhatsApp for packages and setup.",
 "WhatsApp-এ মেসেজ করুন":"Message on WhatsApp",
 "OrderFlow by ASH Creations · এটি ডেমো — এখানে দেওয়া তথ্য কোথাও সেভ হয় না":"OrderFlow by ASH Creations · This is a demo — nothing you enter here is saved",
-"বাকি":"Due","মোট":"Total","ডেলিভারি":"delivery","অগ্রিম":"advance","অসম্পূর্ণ চ্যাট — বাদ":"Incomplete chat — skipped",
+"মুছে ফেলুন":"Delete","বাকি":"Due","মোট":"Total","ডেলিভারি":"delivery","অগ্রিম":"advance","অসম্পূর্ণ চ্যাট — বাদ":"Incomplete chat — skipped",
 "ফোন নম্বর নেই, তাই অর্ডার হয়নি:":"No phone number, so no order was made:",
 "টা অর্ডার তৈরি,":"orders created,","টা অসম্পূর্ণ বাদ। কুরিয়ার আর ডেলিভারি চার্জ অটো বসেছে।":"incomplete skipped. Courier and delivery charge assigned automatically.",
 "OrderFlow ডেমো — চ্যাট থেকে অর্ডার":"OrderFlow Demo — Chat to Order"};
