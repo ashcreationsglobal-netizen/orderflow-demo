@@ -1,3 +1,4 @@
-# OrderFlow Demo
+# ASH Creations — Live Demos
 
-Public demo page. No signup, no data saved.
+Sob demo `demos/` er niche, OrderFlow soho: `demos/orderflow/`, `demos/restaurant/`, `demos/dental/`, `demos/gym/`, `demos/duesflow/`, `demos/sai/`, `demos/voice/`.
+Root link demos hub e niye jay. Sample-data demo, full system client advance er por setup.
