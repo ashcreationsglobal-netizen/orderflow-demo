@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OrderFlow ডেমো — চ্যাট থেকে অর্ডার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet"><title>OrderFlow ডেমো — চ্যাট থেকে অর্ডার</title>
 <meta name="description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
 <style>
 :root{--ink:#14201a;--teal:#0a6b4a;--teal-d:#075239;--bg:#f3f5f3;--mut:#5c6b62;--line:#dde4de;--soft:#eef4f0}
@@ -30,7 +30,92 @@ a.wa{display:block;text-align:center;background:#1faa55;color:#fff;text-decorati
 .step b.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
 .hidden{display:none!important}.foot{text-align:center;color:var(--mut);font-size:13px;padding:6px 0 24px}
 @media(max-width:560px){h1{font-size:27px}.card{padding:16px}}
+
+/* of-motion */
+body{font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#dcefe2 0,transparent 60%),radial-gradient(700px 420px at -10% 30%,#f7ecd2 0,transparent 55%),var(--bg);background-attachment:fixed}
+html[lang="en"] body{font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif}
+html[lang="bn"] h1,html[lang="bn"] h2{font-family:"Noto Serif Bengali","Hind Siliguri",serif;letter-spacing:0}
+html[lang="bn"] *{letter-spacing:0!important}
+header{background:linear-gradient(120deg,#0b2e22,#0f4a34 45%,#0b2e22);background-size:220% 220%;animation:ofGrad 14s ease infinite;position:relative;overflow:hidden;padding-top:56px}
+header:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-90px;top:-170px;background:radial-gradient(circle,rgba(242,179,61,.35),transparent 65%);animation:ofFloat 9s ease-in-out infinite;pointer-events:none}
+@keyframes ofGrad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes ofFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes ofUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ofPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.card,.step,.order{animation:ofUp .55s cubic-bezier(.2,.8,.25,1) both;transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+.steps .step:nth-child(2){animation-delay:.08s}.steps .step:nth-child(3){animation-delay:.16s}
+.card:hover,.step:hover,.order:hover{box-shadow:0 14px 34px rgba(11,46,34,.14)}
+.route i{animation:ofPulse 2.2s ease-in-out infinite}
+button.act,button.warn,a.wa{transition:all .2s ease}
+button.act:hover,button.warn:hover,a.wa:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,107,74,.28)}
+button:active,a.wa:active{transform:scale(.97)}
+textarea{transition:border-color .2s ease,box-shadow .2s ease}
+textarea:focus{box-shadow:0 0 0 4px rgba(10,107,74,.14)}
+.langtog{position:fixed;top:12px;right:12px;z-index:50;display:flex;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 8px 24px rgba(11,46,34,.2);backdrop-filter:blur(8px)}
+.langtog button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--mut);font-size:13px;min-height:36px;transition:all .2s ease;font-family:inherit}
+.langtog button.on{background:var(--teal);color:#fff}
+@media(max-width:760px){.wrap{padding:12px 10px 24px}.steps{grid-template-columns:1fr}button.act,button.warn,a.wa{min-height:50px}.row>*{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* of-v2 premium color/motion/graphics (ASH 2026-12-22: color change, motion, graphics, not local) */
+:root{--ink:#141a33;--teal:#5b4be0;--teal-d:#4436c4;--amber:#ff7a45;--bg:#eef0fa;--card:#ffffff;
+--mut:#5d6484;--line:#dde1f3;--soft:#eef0fe;--shadow:0 2px 4px rgba(20,26,51,.05),0 16px 40px rgba(59,48,160,.10)}
+body{background:
+ radial-gradient(1000px 520px at 90% -10%,rgba(124,92,255,.22) 0,transparent 60%),
+ radial-gradient(760px 460px at -12% 28%,rgba(34,195,220,.18) 0,transparent 55%),
+ radial-gradient(640px 420px at 55% 115%,rgba(255,122,69,.14) 0,transparent 55%),var(--bg)}
+header,#login{background:linear-gradient(125deg,#0d1230,#1d1660 38%,#3b2bb8 68%,#0e5a6d);background-size:240% 240%;animation:ofGrad 16s ease infinite}
+header:before,#login:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1.6px);background-size:26px 26px;
+ -webkit-mask-image:linear-gradient(105deg,transparent 30%,#000 85%);mask-image:linear-gradient(105deg,transparent 30%,#000 85%)}
+header{position:relative}
+header:after{background:radial-gradient(circle,rgba(255,122,69,.55),rgba(124,92,255,.25) 45%,transparent 68%);width:420px;height:420px;animation:ofBlob 11s ease-in-out infinite}
+@keyframes ofBlob{0%,100%{transform:translate(0,0) scale(1);border-radius:50%}33%{transform:translate(-46px,30px) scale(1.12);border-radius:42% 58% 55% 45%}66%{transform:translate(18px,54px) scale(.94);border-radius:58% 42% 45% 55%}}
+header h1 span,#login .pitch h1 span{background:linear-gradient(92deg,#ffb25e,#ff7a45 45%,#ff5e8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .hin,header .route{position:relative;z-index:1}
+.route i{border-top:2px dashed rgba(255,178,94,.85);animation:ofDash 1.6s linear infinite;background:none}
+@keyframes ofDash{to{opacity:.35}}
+.route{position:relative}
+.route:after{content:"";position:absolute;left:0;bottom:-7px;width:9px;height:9px;border-radius:50%;background:#ffb25e;box-shadow:0 0 0 4px rgba(255,178,94,.25),0 0 18px rgba(255,178,94,.9);animation:ofTravel 4.2s ease-in-out infinite}
+@keyframes ofTravel{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
+nav{position:sticky;top:10px;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 12px 32px rgba(29,22,96,.14)}
+nav button.on{background:linear-gradient(120deg,#5b4be0,#7c5cff 55%,#22a8c3);box-shadow:0 8px 20px rgba(91,75,224,.42)}
+.card,.kpi,.order,.step{border-radius:18px;border:1px solid rgba(221,225,243,.9)}
+.card{position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#5b4be0,#22c3dc,#ff7a45);background-size:200% 100%;animation:ofGrad 7s ease infinite}
+.kpi{position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;right:-26px;top:-26px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.20),transparent 68%)}
+.kpi.hero{background:linear-gradient(130deg,#141a4d,#3b2bb8 60%,#0e6d84);border-color:transparent}
+.kpi.hero b{color:#ffb25e}.kpi.hero span{color:#cfd4ff}
+.bar i{background:linear-gradient(180deg,#9d8cff,#5b4be0);border-radius:7px 7px 2px 2px}
+.bar:last-child i{background:linear-gradient(180deg,#ffb25e,#ff7a45)}
+button.act{background:linear-gradient(120deg,#5b4be0,#7c5cff 55%,#22a8c3);background-size:180% 180%;box-shadow:0 10px 24px rgba(91,75,224,.34)}
+button.act:hover{background-position:90% 50%;box-shadow:0 14px 30px rgba(91,75,224,.45)}
+button.act:after,button.warn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:ofShine 3.4s ease-in-out infinite}
+@keyframes ofShine{0%,55%{left:-70%}85%,100%{left:130%}}
+button.warn{background:linear-gradient(120deg,#ffb25e,#ff7a45);color:#431d05;box-shadow:0 10px 24px rgba(255,122,69,.32)}
+button.ghost:hover{border-color:#5b4be0;color:#4436c4;box-shadow:0 8px 20px rgba(91,75,224,.16)}
+input:focus,select:focus,textarea:focus{border-color:#5b4be0;box-shadow:0 0 0 4px rgba(91,75,224,.16)}
+.order{border-left:0;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfbff)}
+.order:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#5b4be0,#22c3dc,#ff7a45)}
+.order:nth-child(2){animation-delay:.05s}.order:nth-child(3){animation-delay:.1s}.order:nth-child(4){animation-delay:.15s}.order:nth-child(5){animation-delay:.2s}
+.tag{background:#e9e7ff;color:#4436c4}
+#login .pitch{background:linear-gradient(155deg,#141a4d,#2b1f9e 55%,#0e6d84);position:relative;overflow:hidden}
+#login .pitch:before{content:"";position:absolute;width:300px;height:300px;right:-110px;bottom:-130px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,69,.5),transparent 66%);animation:ofBlob 12s ease-in-out infinite}
+#login .pitch>*{position:relative;z-index:1}
+.label-card{animation:ofFloatCard 5.5s ease-in-out infinite}
+@keyframes ofFloatCard{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-9px)}}
+.label-card:after{content:"";display:block;height:26px;margin-top:12px;border-radius:4px;opacity:.75;
+ background:repeating-linear-gradient(90deg,#141a33 0 2px,transparent 2px 5px,#141a33 5px 8px,transparent 8px 11px,#141a33 11px 12px,transparent 12px 16px)}
+.label-card .due{color:#e85d26}
+.step b.num{background:linear-gradient(130deg,#5b4be0,#22a8c3);box-shadow:0 8px 18px rgba(91,75,224,.38)}
+a.wa{background:linear-gradient(120deg,#12a150,#1faa55 55%,#22c3a5);box-shadow:0 12px 28px rgba(31,170,85,.34)}
+.langtog button.on{background:linear-gradient(120deg,#5b4be0,#22a8c3)}
+@media(max-width:760px){nav{top:6px}.route:after{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style></head><body>
+<div class="langtog"><button id="langEn" onclick="setLang('en')">English</button><button id="langBn" onclick="setLang('bn')">বাংলা</button></div>
 <header><div class="hin">
 <h1>Order<span>Flow</span> ডেমো</h1>
 <p>সারাদিনের Facebook / WhatsApp চ্যাট একবারে পেস্ট করুন। নাম, ফোন, ঠিকানা, প্রোডাক্ট, ডেলিভারি চার্জ আর বাকি টাকাসহ পরিষ্কার অর্ডার কার্ড তৈরি — কুরিয়ার লিস্টসহ, সেকেন্ডে।</p>
@@ -122,4 +207,50 @@ function csv(){
   a.download='orderflow-demo-courier.csv';a.click();
 }
 run();
-</script></body></html>
+</script>
+<script>
+const EN={"ডেমো":"Demo","সারাদিনের Facebook / WhatsApp চ্যাট একবারে পেস্ট করুন। নাম, ফোন, ঠিকানা, প্রোডাক্ট, ডেলিভারি চার্জ আর বাকি টাকাসহ পরিষ্কার অর্ডার কার্ড তৈরি — কুরিয়ার লিস্টসহ, সেকেন্ডে।":"Paste the whole day's Facebook / WhatsApp chats at once. Clean order cards with name, phone, address, product, delivery charge and due — with the courier list, in seconds.",
+"চ্যাট":"Chat","অর্ডার কার্ড":"Order card","কুরিয়ার":"Courier","ডেলিভারি":"Delivered",
+"নিজে টেস্ট করুন — সাইনআপ লাগবে না":"Try it yourself — no signup needed",
+"নিচে ৩টা নমুনা চ্যাট দেওয়া আছে (একটা অসম্পূর্ণ)। চাইলে নিজের চ্যাটও পেস্ট করে দেখুন। তারপর বাটনে চাপ দিন।":"Three sample chats are below (one is incomplete). Paste your own chat if you like, then press the button.",
+"অটো আলাদা করে অর্ডার বানান":"Auto separate + make orders","কুরিয়ার CSV ডাউনলোড":"Download courier CSV","প্যাকিং স্লিপ প্রিন্ট":"Print packing slips",
+"১":"1","২":"2","৩":"3","সব চ্যাট একসাথে":"All chats together",
+"একটা একটা করে কপি না। দিনের সব চ্যাট একবারে পেস্ট, ফোন নম্বর দিয়ে নিজে নিজে আলাদা হয়।":"No copying one by one. Paste the whole day at once; customers separate automatically by phone number.",
+"একবার চেক, এক ক্লিক":"Check once, one click",
+"ভুল/ডুপ্লিকেট অর্ডারে আগেই সতর্কবার্তা। ঠিক থাকলে এক ক্লিকে সব কনফার্ম, কুরিয়ার অটো বসে যায়।":"Wrong or duplicate orders warn you first. When it looks right, confirm all in one click and courier is assigned automatically.",
+"ডেলিভারি রেডি":"Delivery ready",
+"Pathao / Steadfast-এ দেওয়ার মতো CSV, সব প্যাকিং স্লিপ এক প্রিন্টে, কাস্টমারকে WhatsApp কনফার্ম।":"A CSV ready for Pathao / Steadfast, all packing slips in one print, and WhatsApp confirmation for customers.",
+"আপনার দোকানে চালু করতে চান?":"Want this in your shop?",
+"প্রতিটা দোকানের আলাদা অ্যাকাউন্ট — আপনার অর্ডার শুধু আপনিই দেখবেন। প্যাকেজ আর সেটআপ জানতে WhatsApp-এ মেসেজ করুন।":"Every shop has its own account — only you see your orders. Message on WhatsApp for packages and setup.",
+"WhatsApp-এ মেসেজ করুন":"Message on WhatsApp",
+"OrderFlow by ASH Creations · এটি ডেমো — এখানে দেওয়া তথ্য কোথাও সেভ হয় না":"OrderFlow by ASH Creations · This is a demo — nothing you enter here is saved",
+"বাকি":"Due","মোট":"Total","ডেলিভারি":"delivery","অগ্রিম":"advance","অসম্পূর্ণ চ্যাট — বাদ":"Incomplete chat — skipped",
+"ফোন নম্বর নেই, তাই অর্ডার হয়নি:":"No phone number, so no order was made:",
+"টা অর্ডার তৈরি,":"orders created,","টা অসম্পূর্ণ বাদ। কুরিয়ার আর ডেলিভারি চার্জ অটো বসেছে।":"incomplete skipped. Courier and delivery charge assigned automatically.",
+"OrderFlow ডেমো — চ্যাট থেকে অর্ডার":"OrderFlow Demo — Chat to Order"};
+const EN_PHRASES=Object.entries(EN).sort((a,b)=>b[0].length-a[0].length);
+let LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('of_lang')||'bn';
+function trText(t){if(LANG!=='en')return t;let out=t;
+ for(const [bn,en] of EN_PHRASES){if(out.includes(bn))out=out.split(bn).join(en);}
+ if(!/01[3-9][\d\s-]{8,}/.test(out))out=out.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+ return out;}
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
+ while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){const p=n.parentElement;if(!p||['SCRIPT','STYLE','TEXTAREA'].includes(p.tagName)||p.closest('.langtog'))continue;
+  if(n.__bn===undefined)n.__bn=n.nodeValue;
+  const want=LANG==='en'?trText(n.__bn):n.__bn;
+  if(n.nodeValue!==want)n.nodeValue=want;}}
+function setLang(l){LANG=l;localStorage.setItem('of_lang',l);document.documentElement.lang=l;
+ document.title=l==='en'?EN['OrderFlow ডেমো — চ্যাট থেকে অর্ডার']:'OrderFlow ডেমো — চ্যাট থেকে অর্ডার';
+ document.getElementById('langEn').classList.toggle('on',l==='en');
+ document.getElementById('langBn').classList.toggle('on',l==='bn');walk(document.body);}
+new MutationObserver(()=>{if(LANG==='en')walk(document.body);}).observe(document.body,{childList:true,subtree:true});
+setLang(LANG);
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.addEventListener('pointermove',e=>{const el=e.target.closest('.step,.order,.card');
+  document.querySelectorAll('[data-tilt]').forEach(x=>{if(x!==el){x.style.transform='';x.removeAttribute('data-tilt');}});
+  if(!el)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.dataset.tilt=1;el.style.transform=`perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*4).toFixed(2)}deg) translateY(-2px)`;});
+}
+</script>
+</body></html>
